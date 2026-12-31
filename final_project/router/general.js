@@ -48,6 +48,7 @@ public_users.get('/author/:author',function (req, res) {
         }
     });
 
+
     return res.send(JSON.stringify(matches));
 });
 
@@ -68,8 +69,11 @@ public_users.get('/title/:title',function (req, res) {
 //  Get book review
 public_users.get('/review/:isbn',function (req, res) {
   const isbn = req.params.isbn;
+  // TODO: check to see if any reviews exist
   if(books[isbn]) {
     return res.send(JSON.stringify(books[isbn].reviews));
+  } else {
+    return res.status(404).json({"message": "No reviews found for this book"});
   }
 });
 
