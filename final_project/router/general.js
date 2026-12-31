@@ -71,9 +71,13 @@ public_users.get('/review/:isbn',function (req, res) {
   const isbn = req.params.isbn;
   // TODO: check to see if any reviews exist
   if(books[isbn]) {
+    if (Object.keys(books[isbn].reviews).length === 0) {
+        return res.status(404).json({"message": "No reviews found for this book"});
+    }
+
     return res.send(JSON.stringify(books[isbn].reviews));
   } else {
-    return res.status(404).json({"message": "No reviews found for this book"});
+    return res.status(404).json({message: "No reviews found: book not found"});
   }
 });
 

@@ -59,6 +59,8 @@ regd_users.put("/auth/review/:isbn", (req, res) => {
 
 // delete user review for the requested isbn
 regd_users.delete("/auth/review/:isbn", (req, res) => {
+    const isbn = req.params.isbn;
+
     if (books[isbn]) {
         // delete the user review for the user on the session
         const user = req.session.authorization.username;
